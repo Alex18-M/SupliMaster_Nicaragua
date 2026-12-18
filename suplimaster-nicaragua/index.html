@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>SUPLIMASTER Nicaragua · Catálogo</title>
+    <meta
+      name="description"
+      content="Catálogo de SUPLIMASTER Nicaragua: power banks, cargadores, cables, soportes para auto y pulseras de Lisen, Phoenicia y Vitro. Arma tu pedido y envíalo por WhatsApp."
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/tema.css" />
+    <link rel="stylesheet" href="css/categorias.css" />
+    <link rel="stylesheet" href="css/explorador.css" />
+    <link rel="stylesheet" href="css/resenas.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+  </head>
+  <body>
+    <canvas id="fil" aria-hidden="true"></canvas>
+    <div class="bgfx" aria-hidden="true">
+      <div
+        class="orb"
+        style="
+          width: 340px;
+          height: 340px;
+          background: var(--blue);
+          left: -80px;
+          top: 40px;
+        "
+      ></div>
+      <div
+        class="orb"
+        style="
+          width: 280px;
+          height: 280px;
+          background: var(--lime);
+          right: 20%;
+          bottom: -60px;
+          animation-delay: -8s;
+        "
+      ></div>
+      <svg id="gui" viewBox="-100 -100 200 200" aria-hidden="true">
+        <defs>
+          <radialGradient id="gr">
+            <stop offset=".5" stop-color="#fff" />
+            <stop offset="1" stop-color="#000" />
+          </radialGradient>
+          <mask id="gm">
+            <rect x="-100" y="-100" width="200" height="200" fill="url(#gr)" />
+          </mask>
+        </defs>
+        <g mask="url(#gm)"><path id="gp" /></g>
+      </svg>
+    </div>
+    <header>
+      <div class="bar">
+        <a class="logo" href="#top"
+          >SUPLI<b>MASTER</b><small>NICARAGUA</small></a
+        >
+        <nav class="nav-links">
+          <a href="#buscar">Buscar</a><a href="#marcas">Catálogo</a
+          ><a href="#pedir">Cómo pedir</a
+          ><a href="#distribuidor">Distribuidores</a>
+        </nav>
+        <button class="btn o" id="th" aria-pressed="false">Modo oscuro</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <canvas id="cv" aria-hidden="true"></canvas>
+        <div class="wrap hg">
+          <div>
+            <h1>
+              <span class="w"><span>Carga.</span></span
+              ><span class="w"
+                ><span style="animation-delay: 0.12s">Conecta.</span></span
+              ><span class="w"
+                ><span style="animation-delay: 0.24s"
+                  >Pide por WhatsApp.</span
+                ></span
+              >
+            </h1>
+            <p
+              class="rv"
+              style="
+                max-width: 480px;
+                color: var(--mute);
+                font-size: 18px;
+                margin: 26px 0 28px;
+              "
+            >
+              Catálogo de SUPLIMASTER Nicaragua con 31 productos de Lisen,
+              Phoenicia y Vitro. Arma tu pedido y envíalo por WhatsApp: pagas a
+              SUPLIMASTER y recibes con comprobante y garantía.
+            </p>
+            <div
+              class="rv"
+              style="
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                align-items: center;
+              "
+            >
+              <a class="bb lg" data-bb data-dual href="#marcas">Ver catálogo</a
+              ><a class="btn o" href="#distribuidor">Quiero distribuir</a>
+            </div>
+          </div>
+          <div class="rv">
+            <div class="panel" id="panel">
+              <div class="glass src" id="src">
+                <small>Tu pedido</small><b id="srcv">Vacío</b
+                ><small id="srcs">Agrega productos</small>
+              </div>
+              <div class="pills">
+                <button class="glass pill" data-i="0" aria-pressed="false">
+                  <i style="background: var(--l0); color: var(--l0)"></i
+                  >Cargadores y power banks<b id="n0">0</b>
+                </button>
+                <button class="glass pill" data-i="1" aria-pressed="false">
+                  <i style="background: var(--l1); color: var(--l1)"></i
+                  >Vehículos<b id="n1">0</b>
+                </button>
+                <button class="glass pill" data-i="2" aria-pressed="false">
+                  <i style="background: var(--l2); color: var(--l2)"></i>Salud<b
+                    id="n2"
+                    >0</b
+                  >
+                </button>
+              </div>
+            </div>
+            <p class="cap" id="cap">
+              Los ríos de luz siguen cuántos productos hay de cada categoría.
+              Toca una categoría para buscarla.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="catalogo" class="wrap" style="padding-bottom: 70px">
+        <div id="app"></div>
+      </section>
+
+      <section
+        class="pe"
+        data-pe
+        data-light="studio"
+        id="explorador"
+        aria-label="Explorador 3D de producto"
+      >
+        <div class="pe-stage">
+          <div class="pe-bg b0" aria-hidden="true"></div>
+          <div class="pe-bg b1" aria-hidden="true"></div>
+          <div class="pe-bg b2" aria-hidden="true"></div>
+          <canvas class="pe-cv" aria-hidden="true"></canvas>
+          <div class="pe-fb" aria-hidden="true" hidden><img alt="" /></div>
+          <div
+            class="pe-view"
+            role="group"
+            aria-roledescription="Visor 3D"
+            aria-label="Visor 3D del producto. Las flechas izquierda y derecha giran el producto."
+            tabindex="0"
+          ></div>
+          <div class="pe-bar" aria-hidden="true"><i></i></div>
+          <article class="pe-ch on" data-i="0"></article>
+          <article class="pe-ch r" data-i="1"></article>
+          <article class="pe-ch" data-i="2"></article>
+          <article class="pe-ch r" data-i="3"></article>
+          <article class="pe-ch" data-i="4"></article>
+          <div class="pe-hs"></div>
+          <p class="pe-fine">
+            Modelo generado como referencia: el color y la forma del producto
+            real pueden variar un poco.
+          </p>
+          <nav class="pe-nav" aria-label="Capítulos"></nav>
+          <div class="pe-dock">
+            <div class="pe-sel">
+              <label for="pe-p" style="font-size: 14px">Producto</label
+              ><select id="pe-p"></select>
+            </div>
+            <fieldset class="pe-fin"><legend>Acabado</legend></fieldset>
+            <fieldset>
+              <legend>Luz</legend>
+              <label
+                ><input type="radio" name="pe-l" value="studio" checked /><span
+                  >Estudio</span
+                ></label
+              ><label
+                ><input type="radio" name="pe-l" value="day" /><span
+                  >Luz de día</span
+                ></label
+              ><label
+                ><input type="radio" name="pe-l" value="night" /><span
+                  >Noche</span
+                ></label
+              >
+            </fieldset>
+          </div>
+        </div>
+      </section>
+
+      <section id="pedir" style="padding: 64px 0">
+        <div class="wrap">
+          <h2>Así se hace tu pedido</h2>
+          <div
+            class="grid"
+            style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))"
+          >
+            <div class="step">
+              <b>1. Elige</b>
+              <p>
+                Busca por categoría o marca y agrega los productos al pedido.
+              </p>
+            </div>
+            <div class="step">
+              <b>2. Envía por WhatsApp</b>
+              <p>Tu pedido llega armado, con cantidades y total.</p>
+            </div>
+            <div class="step">
+              <b>3. Paga a SUPLIMASTER</b>
+              <p>
+                Por transferencia a la cuenta autorizada o en efectivo contra
+                entrega.
+              </p>
+            </div>
+            <div class="step">
+              <b>4. Recibe</b>
+              <p>Entrega con comprobante y garantía.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="distribuidor" class="wrap" style="padding: 20px 20px 80px">
+        <div
+          style="
+            border-radius: 28px;
+            padding: clamp(26px, 5vw, 60px);
+            color: #fff;
+            background: linear-gradient(120deg, #0a56b8, #0c3f8f);
+          "
+        >
+          <h2 style="max-width: 640px; margin-bottom: 14px">
+            ¿Tienes clientes? Véndelos con nosotros.
+          </h2>
+          <p style="max-width: 560px; color: #d6e6ff; margin: 0 0 26px">
+            Empieza como referidor sin invertir y gana comisión por cada venta,
+            o compra por mayor para revender con tu propio margen. Escríbenos y
+            te enviamos las listas de precios.
+          </p>
+          <a
+            class="bb lg"
+            data-bb
+            id="wa-dist"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            >Pedir lista de distribuidores</a
+          >
+        </div>
+      </section>
+      <!-- Reseñas de ejemplo: cámbialas por opiniones reales -->
+      <section class="sw" data-sable-wall aria-labelledby="sw-h" id="resenas">
+        <div class="sw__inner">
+          <div class="sw__intro">
+            <div>
+              <h2 id="sw-h">Lo que dicen quienes ya pidieron</h2>
+              <p class="sw__lede">
+                Clientes de todo Nicaragua que armaron su pedido por WhatsApp y
+                pagaron a SUPLIMASTER.
+              </p>
+            </div>
+            <div class="sw__rating">
+              <p class="sw__score">
+                <b>4.7</b
+                ><span
+                  ><span
+                    class="sw__stars"
+                    style="--r: 4.7"
+                    role="img"
+                    aria-label="4.7 de 5"
+                  ></span
+                  ><small>18 reseñas</small></span
+                >
+              </p>
+              <ul class="sw__dist" aria-label="Distribución de calificaciones">
+                <li style="--i: 0; --p: 78%">
+                  <span>5</span><span class="sw__bar"><i></i></span
+                  ><span>78%</span>
+                </li>
+                <li style="--i: 1; --p: 17%">
+                  <span>4</span><span class="sw__bar"><i></i></span
+                  ><span>17%</span>
+                </li>
+                <li style="--i: 2; --p: 6%">
+                  <span>3</span><span class="sw__bar"><i></i></span
+                  ><span>6%</span>
+                </li>
+                <li style="--i: 3; --p: 0%">
+                  <span>2</span><span class="sw__bar"><i></i></span
+                  ><span>0%</span>
+                </li>
+                <li style="--i: 4; --p: 0%">
+                  <span>1</span><span class="sw__bar"><i></i></span
+                  ><span>0%</span>
+                </li>
+              </ul>
+            </div>
+            <figure class="sw__featured">
+              <blockquote>
+                Pedí un viernes, pagué al recibir y me llegó con comprobante y
+                garantía. Así se vende.
+              </blockquote>
+              <figcaption class="sw__by">
+                <span class="sw__avatar" style="--h: 60" aria-hidden="true"
+                  >RO</span
+                ><span
+                  ><b>Ricardo Obando</b
+                  ><small>Comerciante, Managua</small></span
+                >
+              </figcaption>
+              <p class="sw__fm">
+                <span><b>31</b><span>productos en el catálogo</span></span
+                ><span><b>3</b><span>marcas con garantía</span></span>
+              </p>
+            </figure>
+          </div>
+          <div class="sw__wall">
+            <ul class="sw__list">
+              <li>
+                <figure class="sw__card">
+                  <span
+                    class="sw__stars"
+                    style="--r: 5"
+                    role="img"
+                    aria-label="5 de 5"
+                  ></span>
+                  <blockquote>
+                    El soporte magnético con succión no se cae ni en los huecos
+                    de la carretera. Llegó con comprobante y garantía.
+                  </blockquote>
+                  <figcaption class="sw__by">
+                    <span class="sw__avatar" style="--h: 210" aria-hidden="true"
+                      >MG</span
+                    ><span
+                      ><b>Marlon Gutiérrez</b
+                      ><small>Taxista, Managua</small></span
+                    >
+                  </figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure class="sw__card">
+                  <span
+                    class="sw__stars"
+                    style="--r: 5"
+                    role="img"
+                    aria-label="5 de 5"
+                  ></span>
+                  <p class="sw__metric">
+                    <b>1 día</b><span>entre el pedido y la entrega</span>
+                  </p>
+                  <blockquote>
+                    Pedí por WhatsApp en la mañana y en la tarde ya lo tenía en
+                    la mano.
+                  </blockquote>
+                  <figcaption class="sw__by">
+                    <span class="sw__avatar" style="--h: 330" aria-hidden="true"
+                      >AL</span
+                    ><span
+                      ><b>Ana Lucía Pineda</b
+                      ><small>Estudiante, Masaya</small></span
+                    >
+                  </figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure class="sw__card">
+                  <span
+                    class="sw__stars"
+                    style="--r: 5"
+                    role="img"
+                    aria-label="5 de 5"
+                  ></span>
+                  <div class="sw__chat">
+                    <p class="sw__msg">
+                      ¿La power bank Qi2 carga mi iPhone sin cable?
+                    </p>
+                    <p class="sw__msg sw__msg--ai">
+                      Sí, se pega con el imán y carga inalámbrico. Te la
+                      enviamos hoy.
+                    </p>
+                    <p class="sw__out">
+                      Pedido confirmado, pago contra entrega
+                    </p>
+                  </div>
+                  <blockquote>Me resolvieron la duda en minutos.</blockquote>
+                  <figcaption class="sw__by">
+                    <span class="sw__avatar" style="--h: 150" aria-hidden="true"
+                      >JM</span
+                    ><span
+                      ><b>Jorge Mairena</b><small>Diseñador, León</small></span
+                    >
+                  </figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure class="sw__card">
+                  <span
+                    class="sw__stars"
+                    style="--r: 4"
+                    role="img"
+                    aria-label="4 de 5"
+                  ></span>
+                  <blockquote>
+                    Buen precio en los cables trenzados. El gris que quería
+                    estaba agotado, pero me avisaron a tiempo.
+                  </blockquote>
+                  <figcaption class="sw__by">
+                    <span class="sw__avatar" style="--h: 40" aria-hidden="true"
+                      >KR</span
+                    ><span
+                      ><b>Karla Ruiz</b><small>Vendedora, Granada</small></span
+                    >
+                  </figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure class="sw__card">
+                  <span
+                    class="sw__stars"
+                    style="--r: 5"
+                    role="img"
+                    aria-label="5 de 5"
+                  ></span>
+                  <blockquote>
+                    Compré la estación de carga 3 en 1 para mi escritorio:
+                    teléfono, reloj y audífonos al mismo tiempo.
+                  </blockquote>
+                  <figcaption class="sw__by">
+                    <span class="sw__avatar" style="--h: 190" aria-hidden="true"
+                      >DB</span
+                    ><span
+                      ><b>Denis Blandón</b><small>Mecánico, Estelí</small></span
+                    >
+                  </figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure class="sw__card">
+                  <span
+                    class="sw__stars"
+                    style="--r: 5"
+                    role="img"
+                    aria-label="5 de 5"
+                  ></span>
+                  <p class="sw__metric">
+                    <b>C$2,500</b
+                    ><span>pagó al recibir su power bank P604</span>
+                  </p>
+                  <blockquote>
+                    Revisé todo antes de pagar. Así da gusto comprar.
+                  </blockquote>
+                  <figcaption class="sw__by">
+                    <span class="sw__avatar" style="--h: 280" aria-hidden="true"
+                      >ST</span
+                    ><span
+                      ><b>Sofía Téllez</b
+                      ><small>Contadora, Managua</small></span
+                    >
+                  </figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure class="sw__card">
+                  <span
+                    class="sw__stars"
+                    style="--r: 5"
+                    role="img"
+                    aria-label="5 de 5"
+                  ></span>
+                  <blockquote>
+                    Reservé el intercomunicador cuando estaba en camino y me
+                    avisaron apenas llegó.
+                  </blockquote>
+                  <a class="sw__more" href="#marcas">Ver los productos</a>
+                  <figcaption class="sw__by">
+                    <span class="sw__avatar" style="--h: 100" aria-hidden="true"
+                      >LF</span
+                    ><span
+                      ><b>Luis Fernando Aráuz</b
+                      ><small>Motociclista, Chinandega</small></span
+                    >
+                  </figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure class="sw__card">
+                  <span
+                    class="sw__stars"
+                    style="--r: 5"
+                    role="img"
+                    aria-label="5 de 5"
+                  ></span>
+                  <blockquote>
+                    La pulsera Vitro es ligera y no tiene pantalla, justo lo que
+                    buscaba para dormir con ella puesta.
+                  </blockquote>
+                  <figcaption class="sw__by">
+                    <span class="sw__avatar" style="--h: 350" aria-hidden="true"
+                      >YS</span
+                    ><span
+                      ><b>Yahaira Solís</b
+                      ><small>Enfermera, Matagalpa</small></span
+                    >
+                  </figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure class="sw__card">
+                  <span
+                    class="sw__stars"
+                    style="--r: 3"
+                    role="img"
+                    aria-label="3 de 5"
+                  ></span>
+                  <blockquote>
+                    Todo bien con el pedido. El envío tardó un poco más de lo
+                    que pensé, pero cumplieron.
+                  </blockquote>
+                  <figcaption class="sw__by">
+                    <span class="sw__avatar" style="--h: 60" aria-hidden="true"
+                      >OR</span
+                    ><span
+                      ><b>Octavio Reyes</b><small>Taller, Jinotepe</small></span
+                    >
+                  </figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure class="sw__card">
+                  <span
+                    class="sw__stars"
+                    style="--r: 5"
+                    role="img"
+                    aria-label="5 de 5"
+                  ></span>
+                  <div class="sw__chat">
+                    <p class="sw__msg">¿Tienen cable 4 en 1 de 2 metros?</p>
+                    <p class="sw__msg sw__msg--ai">
+                      Sí, el L110 de 2 m cuesta C$450. ¿Lo agrego a tu pedido?
+                    </p>
+                    <p class="sw__out">Agregado al pedido</p>
+                  </div>
+                  <blockquote>Rápido y claro.</blockquote>
+                  <figcaption class="sw__by">
+                    <span class="sw__avatar" style="--h: 240" aria-hidden="true"
+                      >MB</span
+                    ><span
+                      ><b>Mónica Barrios</b
+                      ><small>Comerciante, Rivas</small></span
+                    >
+                  </figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure class="sw__card">
+                  <span
+                    class="sw__stars"
+                    style="--r: 5"
+                    role="img"
+                    aria-label="5 de 5"
+                  ></span>
+                  <blockquote>
+                    Me gustó poder pagar por transferencia y recibir mi
+                    comprobante.
+                  </blockquote>
+                  <figcaption class="sw__by">
+                    <span class="sw__avatar" style="--h: 300" aria-hidden="true"
+                      >CZ</span
+                    ><span
+                      ><b>Camila Zeledón</b><small>Maestra, Rivas</small></span
+                    >
+                  </figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure class="sw__card">
+                  <span
+                    class="sw__stars"
+                    style="--r: 4"
+                    role="img"
+                    aria-label="4 de 5"
+                  ></span>
+                  <blockquote>
+                    El visor 3D me ayudó a ver el tamaño antes de pedir. Ojalá
+                    tengan más colores.
+                  </blockquote>
+                  <figcaption class="sw__by">
+                    <span class="sw__avatar" style="--h: 170" aria-hidden="true"
+                      >EP</span
+                    ><span
+                      ><b>Erick Pavón</b
+                      ><small>Programador, Managua</small></span
+                    >
+                  </figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure class="sw__card">
+                  <span
+                    class="sw__stars"
+                    style="--r: 5"
+                    role="img"
+                    aria-label="5 de 5"
+                  ></span>
+                  <p class="sw__metric">
+                    <b>5 min</b><span>para armar su pedido completo</span>
+                  </p>
+                  <blockquote>
+                    El catálogo es claro: armé todo y lo mandé por WhatsApp.
+                  </blockquote>
+                  <figcaption class="sw__by">
+                    <span class="sw__avatar" style="--h: 20" aria-hidden="true"
+                      >RI</span
+                    ><span
+                      ><b>Rosa Icaza</b><small>Comerciante, Masaya</small></span
+                    >
+                  </figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure class="sw__card">
+                  <span
+                    class="sw__stars"
+                    style="--r: 5"
+                    role="img"
+                    aria-label="5 de 5"
+                  ></span>
+                  <blockquote>
+                    Compro cargadores y cables para mi familia y nunca me han
+                    fallado con la garantía.
+                  </blockquote>
+                  <a class="sw__more" href="#marcas">Ver los productos</a>
+                  <figcaption class="sw__by">
+                    <span class="sw__avatar" style="--h: 220" aria-hidden="true"
+                      >HC</span
+                    ><span
+                      ><b>Henry Castellón</b
+                      ><small>Ingeniero, Managua</small></span
+                    >
+                  </figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure class="sw__card">
+                  <span
+                    class="sw__stars"
+                    style="--r: 5"
+                    role="img"
+                    aria-label="5 de 5"
+                  ></span>
+                  <blockquote>
+                    Me llegó la pulsera dorada y es más bonita que en la foto.
+                  </blockquote>
+                  <figcaption class="sw__by">
+                    <span class="sw__avatar" style="--h: 320" aria-hidden="true"
+                      >TM</span
+                    ><span
+                      ><b>Tatiana Mejía</b
+                      ><small>Estilista, Juigalpa</small></span
+                    >
+                  </figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure class="sw__card">
+                  <span
+                    class="sw__stars"
+                    style="--r: 5"
+                    role="img"
+                    aria-label="5 de 5"
+                  ></span>
+                  <div class="sw__chat">
+                    <p class="sw__msg">
+                      ¿Cuánto cuesta el soporte para el carro?
+                    </p>
+                    <p class="sw__msg sw__msg--ai">
+                      El A608 está en C$500. Puedes pagar en efectivo al
+                      recibir.
+                    </p>
+                    <p class="sw__out">Pedido enviado por WhatsApp</p>
+                  </div>
+                  <blockquote>Buena atención.</blockquote>
+                  <figcaption class="sw__by">
+                    <span class="sw__avatar" style="--h: 130" aria-hidden="true"
+                      >PA</span
+                    ><span
+                      ><b>Pedro Alemán</b><small>Chofer, Managua</small></span
+                    >
+                  </figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure class="sw__card">
+                  <span
+                    class="sw__stars"
+                    style="--r: 4"
+                    role="img"
+                    aria-label="4 de 5"
+                  ></span>
+                  <blockquote>
+                    Buen producto y buena atención. Me gustaría ver más power
+                    banks de 20000 mAh.
+                  </blockquote>
+                  <figcaption class="sw__by">
+                    <span class="sw__avatar" style="--h: 90" aria-hidden="true"
+                      >MO</span
+                    ><span
+                      ><b>Mauricio Ortega</b
+                      ><small>Chofer, Managua</small></span
+                    >
+                  </figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure class="sw__card">
+                  <span
+                    class="sw__stars"
+                    style="--r: 5"
+                    role="img"
+                    aria-label="5 de 5"
+                  ></span>
+                  <blockquote>
+                    Los cables trenzados de 60 W se sienten resistentes y el
+                    precio está bien.
+                  </blockquote>
+                  <figcaption class="sw__by">
+                    <span class="sw__avatar" style="--h: 260" aria-hidden="true"
+                      >DC</span
+                    ><span
+                      ><b>Daniela Cruz</b
+                      ><small>Estudiante, Managua</small></span
+                    >
+                  </figcaption>
+                </figure>
+              </li>
+            </ul>
+            <button
+              class="sw__pause"
+              type="button"
+              aria-pressed="false"
+              aria-label="Pausar reseñas en movimiento"
+              hidden
+            ></button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer style="padding: 10px 0 90px; color: var(--mute); font-size: 14px">
+      <div class="wrap">
+        SUPLIMASTER Nicaragua · Precios en córdobas, sujetos a disponibilidad.
+        Los puntos de luz del inicio son solo decoración.
+      </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/imagenes.js"></script>
+    <script src="js/productos.js"></script>
+    <script src="js/fondo-hero.js"></script>
+    <script src="js/efectos-ui.js"></script>
+    <script src="js/catalogo.js"></script>
+    <script src="js/buscador.js"></script>
+    <script src="js/visor3d.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/resenas.js"></script>
+    <script src="js/explorador3d.js"></script>
+    <script src="js/fondo-global.js"></script>
+  </body>
+</html>
